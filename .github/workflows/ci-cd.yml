@@ -21,4 +21,9 @@ jobs:
         run: npm test -- --watchAll=false
       - name: Build React app
         run: npm run build
+      - name: Deploy to Surge
+        run: |
+          npm install -g surge
+          surge ./build my-ci-cd-app.surge.sh --token ${{ secrets.SURGE_TOKEN }}
+    
     
